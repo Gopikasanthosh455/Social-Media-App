@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+{% extends 'home.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profile</title>
+</head>
+
+<body>
+<form method="post" enctype="multipart/form-data"
+      style="max-width: 600px; margin: 50px auto; padding: 25px; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+
+    <!-- Profile Image Upload Section -->
+    <div style="text-align: center; padding: 25px; border-radius: 10px; transition: all 0.3s ease-in-out; margin-bottom: 20px;">
+
+        <!-- Show Current Profile Image -->
+        {% if form.instance.image %}
+            <img src="{{ form.instance.image.url }}" id="preview-image"
+                 style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); margin-bottom: 10px;">
+        {% endif %}
+
+        <!-- Image Upload Input -->
+        <input type="file" name="image" id="id_image" accept="image/*"
+               style="display: block; margin: 10px auto; cursor: pointer;">
+    </div>
+
+    <!-- First Name -->
+    <div style="margin-top: 25px;">
+        <label for="id_first_name" style="display: block; font-weight: bold; margin-bottom: 5px;">First Name:</label>
+        {{ form.first_name }}
+    </div>
+
+    <!-- Last Name -->
+    <div style="margin-top: 25px;">
+        <label for="id_last_name" style="display: block; font-weight: bold; margin-bottom: 5px;">Last Name:</label>
+        {{ form.last_name }}
+    </div>
+
+    <!-- Location -->
+    <div style="margin-top: 25px;">
+        <label for="id_location" style="display: block; font-weight: bold; margin-bottom: 5px;">Location:</label>
+        {{ form.location }}
+    </div>
+
+    <!-- Bio -->
+    <div style="margin-top: 25px;">
+        <label for="id_bio" style="display: block; font-weight: bold; margin-bottom: 5px;">About (Bio):</label>
+        {{ form.bio }}
+    </div>
+
+    <!-- URL -->
+    <div style="margin-top: 25px;">
+        <label for="id_url" style="display: block; font-weight: bold; margin-bottom: 5px;">Website or Social Profile URL:</label>
+        {{ form.url }}
+    </div>
+
+    <!-- Submit Button -->
+    <div style="text-align: center; margin-top: 30px;">
+        <button type="submit"
+                style="background-color: #28a745; color: white; padding: 12px 25px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer;">
+            Save Changes
+        </button>
+    </div>
+</form>
+
+
+
+</body>
+</html>
+{% endblock %}

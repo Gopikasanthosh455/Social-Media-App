@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+{%load static%}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Connect Me</title>
+  <link rel="shortcut icon" href="{% static 'sign_up/img/favicon.ico' %}" type="image/x-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap & Styles -->
+  <link rel="stylesheet" href="{% static 'sign_up/assets/login/vendors/css/bootstrap.min.css' %}" />
+  <link rel="stylesheet" href="{% static 'sign_up/assets/login/vendors/css/bootstrap-icons.css' %}" />
+  <link rel="stylesheet" href="{% static 'sign_up/assets/login/resources/css/style.css' %}" />
+  <style>
+    /* Add Shadow to Form */
+    .signin-form-inner {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      border-radius: 8px;
+    }
+
+    /* Navbar hover effect */
+    .nav-link {
+      text-decoration: none;
+      color: black;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: purple;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar Start -->
+  <header class="primary-header mb-2">
+    <div class="container-fluid" style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container-lg">
+          <a class="navbar-brand" href="index.html">
+            <img src="img/logo.png" alt="Connect Me Logo" width="150" height="50" />
+          </a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item me-2">
+                <a class="nav-link" href="{%url 'login_page'%}">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{%url 'sign_up'%}">Register</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- Navbar End -->
+  <!-- Start -->
+  <section class="signin bg-light py-5 d-flex align-items-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="signin-form">
+          <div class="signin-form-inner">
+            <div class="signin-form-top">
+              <h1 class="h2 text-center text-dark">Sign In</h1>
+              <p class="text-center mb-4">
+                Sign in to your account using email and password provided during registration.
+              </p>
+              <form id="login-form" action="#" onsubmit="return validateForm()">
+                <div class="input-group mb-3">
+                  <i class="bi bi-envelope position-absolute top-50 start-0 ms-3 translate-middle-y"></i>
+                  <input class="form-control rounded ps-5" type="email" id="email" placeholder="Email" required />
+                </div>
+
+                <div class="input-group mb-3">
+                  <i class="bi bi-lock position-absolute top-50 start-0 ms-3 translate-middle-y"></i>
+                  <input class="form-control rounded ps-5" type="password" id="password" placeholder="Password" required />
+                </div>
+
+                <div class="mb-3 d-flex justify-content-between">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="keep-signed" />
+                    <label for="keep-signed"> Keep me signed in </label>
+                  </div>
+                </div>
+
+                <button class="mb-3 btn btn-primary d-block w-100 btn-lg" type="submit" id="login-button">
+                  Sign In
+                </button>
+
+                <p class="text-center">
+                  <a class="link-primary" href="forgot-password.html">Forgot Password?</a>
+                </p>
+
+                <p class="text-center">
+                  Don't have an account?
+                  <a class="link-primary" href="{% url 'sign_up' %}">Sign Up</a>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End -->
+
+  <!-- JS -->
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+  <script src="{% static 'sign_up/assets/login/vendors/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'sign_up/js/register.js' %}"></script>
+
+  <script>
+    // Simple Form Validation
+    function validateForm() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (email === "" || password === "") {
+        alert("Please fill out both fields.");
+        return false;
+      }
+
+      // Add more validations if necessary
+      return true;
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+{%extends 'home.html'%}
+{%block content%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+<form method="post" enctype="multipart/form-data"
+      style="max-width: 600px; margin: 50px auto; padding: 25px; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+
+    <!-- Image Upload Section -->
+    <div style="text-align: center; border: 2px dashed #ccc; padding: 25px; border-radius: 10px; cursor: pointer; transition: all 0.3s ease-in-out; margin-bottom: 20px;"
+         onclick="document.getElementById('id_picture').click();">
+
+        <label for="id_picture"
+               style="background-color: #007bff; color: white; padding: 12px 25px; border-radius: 5px; cursor: pointer; transition: background 0.3s;">
+            Select an Image
+        </label>
+
+        {{ form.picture }}  <!-- Django Form Field for Image Upload -->
+    </div>
+
+    <!-- Image Preview -->
+    <div id="image-container" style="text-align: center; margin-top: 20px;">
+        <img src="" id="preview-image"
+             style="width: 100%; max-width: 400px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); transition: transform 0.3s ease-in-out; display: none;">
+    </div>
+
+    <!-- Image Description -->
+    <div id="image_description"
+         style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; display: none;">
+        <div>
+            <img src="" id="preview-thumbnail"
+                 style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.3);">
+            <p style="margin-top: 10px;">Selected Image Preview</p>
+        </div>
+    </div>
+
+    <!-- Caption Input -->
+    <div style="margin-top: 25px;">
+        <label for="id_caption" style="display: block; font-weight: bold; margin-bottom: 5px; width:300px;">Caption:</label>
+        {{ form.caption }}  <!-- Django Form Field for Caption -->
+    </div>
+
+    <!-- Tags Input -->
+    <div style="margin-top: 25px;">
+        <label for="id_tags" style="display: block; font-weight: bold; margin-bottom: 5px;">Tags (comma-separated):</label>
+        {{ form.tags }}  <!-- Django Form Field for Tags -->
+    </div>
+
+    <!-- Submit Button -->
+    <div style="text-align: center; margin-top: 30px;">
+        <button type="submit"
+                style="background-color: #28a745; color: white; padding: 12px 25px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer;">
+            Create Post
+        </button>
+    </div>
+</form>
+
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Fixes -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    let fileInput = document.getElementById('id_picture');  // Using Django field ID
+
+    if (fileInput) {
+        fileInput.addEventListener('change', function(event) {
+            let file = event.target.files[0];
+            if (file) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    let previewImage = document.getElementById('preview-image');
+                    let previewThumbnail = document.getElementById('preview-thumbnail');
+                    let imageDescription = document.getElementById('image_description');
+
+                    previewImage.src = e.target.result;
+                    previewThumbnail.src = e.target.result;
+
+                    previewImage.style.display = "block";
+                    imageDescription.style.display = "block";
+
+                    // Add fade-in effect
+                    previewImage.style.opacity = "0";
+                    previewImage.style.transition = "opacity 0.5s ease-in-out";
+                    setTimeout(() => previewImage.style.opacity = "1", 100);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+});
+</script>
+
+
+
+
+
+</body>
+</html>
+{%endblock%}
